@@ -88,7 +88,7 @@ unlock.onclick = openReview;
 input.onkeydown = e => { if (e.key === "Enter" && !unlock.disabled) openReview(); };
 previous.onclick = () => { trail.pop(); show(trail.at(-1), true); };
 document.querySelector("#briefing").onclick = () => show(snapshot.briefing);
-document.querySelector("#evidence").onclick = () => show("results.html");
+document.querySelector("#evidence").onclick = () => show("8b.html");
 document.querySelector("#home").onclick = () => show(snapshot.start);
 document.querySelector("#lock").onclick = lock;
 window.addEventListener("pagehide", lock);
