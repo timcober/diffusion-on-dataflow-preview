@@ -16,6 +16,7 @@ function closePage() {
   pageURL = null;
 }
 
+const readKey = location.pathname + ".read-through";
 function show(path, back = false) {
   const [route, hash] = path.split("#");
   const [name, query = ""] = route.split("?");
@@ -23,6 +24,13 @@ function show(path, back = false) {
   if (!back && path !== trail.at(-1)) trail.push(path);
   previous.disabled = trail.length < 2;
   closePage();
+  if (name === "research.html") {
+    try {
+      const value = localStorage.getItem(readKey);
+      if (/^[1-9][0-9]{0,8}$/.test(value)) preferences.set("read-through", value);
+      else preferences.delete("read-through");
+    } catch { preferences.delete("read-through"); }
+  }
   const html = snapshot.pages[name]
     .replace("__PREVIEW_QUERY__", encodeURIComponent(query))
     .replace("__PREVIEW_PREFS__", encodeURIComponent(JSON.stringify([...preferences])));
@@ -87,6 +95,15 @@ window.addEventListener("pagehide", lock);
 window.addEventListener("message", event => {
   if (!frame || event.source !== frame.contentWindow) return;
   const data = event.data;
+  if (trail.at(-1)?.split(/[?#]/)[0] === "research.html" &&
+      Number.isInteger(data?.readThrough) && data.readThrough >= 0 && data.readThrough < 1e9) {
+    let value = data.readThrough;
+    try {
+      if (value) localStorage.setItem(readKey, String(value));
+      else localStorage.removeItem(readKey);
+    } catch { value = null; }
+    frame.contentWindow.postMessage({readThrough: value}, "*");
+  }
   if (typeof data?.reviewPage === "string") show(data.reviewPage);
   if (["diffusion-on-dataflow.saved", "show-methods", "journey-phase"].includes(data?.preference)
       && typeof data.value === "string") preferences.set(data.preference, data.value);
