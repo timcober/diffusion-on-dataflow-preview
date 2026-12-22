@@ -30,6 +30,7 @@ function show(path, back = false) {
   frame = document.createElement("iframe");
   frame.title = "Research preview";
   frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
+  if (name === "results.html") frame.sandbox.add("allow-downloads");
   frame.src = pageURL + (hash ? "#" + hash : "");
   review.append(frame);
 }
