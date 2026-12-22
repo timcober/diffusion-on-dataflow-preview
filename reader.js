@@ -88,6 +88,6 @@ window.addEventListener("message", event => {
   if (!frame || event.source !== frame.contentWindow) return;
   const data = event.data;
   if (typeof data?.reviewPage === "string") show(data.reviewPage);
-  if (["diffusion-on-dataflow.saved", "show-methods"].includes(data?.preference)
+  if (["diffusion-on-dataflow.saved", "show-methods", "journey-phase"].includes(data?.preference)
       && typeof data.value === "string") preferences.set(data.preference, data.value);
 });
