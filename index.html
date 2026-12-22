@@ -19,7 +19,13 @@ main button{width:100%}
 p{font-size:.92rem;color:#e3c9e8;margin-bottom:0}
 section{width:100%;height:100dvh;background:#160b2c}
 nav{height:3rem;padding:0 1rem;display:flex;align-items:center;gap:.6rem}
-nav button{padding:.2rem .7rem;font-size:.88rem}
+nav{background:#100720;border-bottom:1px solid #562854}
+nav button{padding:.38rem .72rem;font-size:.86rem;border:1px solid transparent;color:#fcebf7;background:none}
+nav button:disabled{opacity:.55;cursor:default}
+nav button:enabled:hover,nav button:focus-visible{border-color:#ff62d9;background:#331337}
+nav #briefing{color:#00e5ff}
+nav #lock{border-color:#79466c;color:#ffbe80}
+@media(max-width:480px){nav{padding:0 .4rem;gap:.12rem}nav button{font-size:.77rem;padding:.45rem .32rem}}
 #lock{margin-left:auto}
 iframe{width:100%;height:calc(100% - 3rem);border:0;display:block}
 </style>
@@ -33,7 +39,7 @@ iframe{width:100%;height:calc(100% - 3rem);border:0;display:block}
 <noscript>Enable JavaScript to open this preview.</noscript>
 </main>
 <section hidden>
-<nav><button id="home">Briefing</button><button id="lock">Lock</button></nav>
+<nav aria-label="Preview"><button id="previous" disabled>Back</button><button id="home">Home</button><button id="evidence">Results</button><button id="briefing">Briefing</button><button id="lock">Lock</button></nav>
 </section>
 <script src="reader.js"></script>
 </html>

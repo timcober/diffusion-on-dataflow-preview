@@ -5,6 +5,9 @@ const input = document.querySelector("#key");
 const unlock = document.querySelector("#unlock");
 const statusLine = document.querySelector("[role=status]");
 let snapshot, frame, pageURL;
+const trail = [];
+const preferences = new Map();
+const previous = document.querySelector("#previous");
 
 function closePage() {
   frame?.remove();
@@ -13,11 +16,17 @@ function closePage() {
   pageURL = null;
 }
 
-function show(path) {
-  const [name, hash] = path.split("#");
+function show(path, back = false) {
+  const [route, hash] = path.split("#");
+  const [name, query = ""] = route.split("?");
   if (!Object.hasOwn(snapshot.pages, name)) return;
+  if (!back && path !== trail.at(-1)) trail.push(path);
+  previous.disabled = trail.length < 2;
   closePage();
-  pageURL = URL.createObjectURL(new Blob([snapshot.pages[name]], {type:"text/html;charset=utf-8"}));
+  const html = snapshot.pages[name]
+    .replace("__PREVIEW_QUERY__", encodeURIComponent(query))
+    .replace("__PREVIEW_PREFS__", encodeURIComponent(JSON.stringify([...preferences])));
+  pageURL = URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
   frame = document.createElement("iframe");
   frame.title = "Research preview";
   frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
@@ -27,6 +36,8 @@ function show(path) {
 
 function lock() {
   closePage();
+  trail.length = 0;
+  preferences.clear();
   snapshot = null;
   input.value = "";
   review.hidden = true;
@@ -66,10 +77,16 @@ async function openReview() {
 
 unlock.onclick = openReview;
 input.onkeydown = e => { if (e.key === "Enter" && !unlock.disabled) openReview(); };
+previous.onclick = () => { trail.pop(); show(trail.at(-1), true); };
+document.querySelector("#briefing").onclick = () => show(snapshot.briefing);
+document.querySelector("#evidence").onclick = () => show("results.html");
 document.querySelector("#home").onclick = () => show(snapshot.start);
 document.querySelector("#lock").onclick = lock;
 window.addEventListener("pagehide", lock);
 window.addEventListener("message", event => {
-  if (frame && event.source === frame.contentWindow && typeof event.data?.reviewPage === "string")
-    show(event.data.reviewPage);
+  if (!frame || event.source !== frame.contentWindow) return;
+  const data = event.data;
+  if (typeof data?.reviewPage === "string") show(data.reviewPage);
+  if (["diffusion-on-dataflow.saved", "show-methods"].includes(data?.preference)
+      && typeof data.value === "string") preferences.set(data.preference, data.value);
 });
