@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' data: 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; frame-src blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Research preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 110%,#75285c,#190932 55%,#09051b);color:#fff3ec;font:1rem/1.5 system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(90vw,27rem);padding:2rem;border:1px solid #67466d;border-radius:20px;background:#1a0d30}
+small{color:#ffb06e;letter-spacing:.13em;text-transform:uppercase}
+h1{line-height:1.1;margin:.6rem 0 1.6rem}
+input,button{font:inherit;padding:.7rem 1rem;border-radius:10px;border:1px solid #ad79bd}
+input{width:100%;margin:.5rem 0 1rem;color:inherit;background:#100723}
+button{color:#1a092e;background:#ffb479;font-weight:650;cursor:pointer}
+main button{width:100%}
+p{font-size:.92rem;color:#e3c9e8;margin-bottom:0}
+section{width:100%;height:100dvh;background:#160b2c}
+nav{height:3rem;padding:0 1rem;display:flex;align-items:center;gap:.6rem}
+nav button{padding:.2rem .7rem;font-size:.88rem}
+#lock{margin-left:auto}
+iframe{width:100%;height:calc(100% - 3rem);border:0;display:block}
+</style>
+<main>
+<small>Supervisor edition</small>
+<h1>Research preview</h1>
+<label for="key">Decryption key</label>
+<input id="key" type="password" autocomplete="off" spellcheck="false" maxlength="64">
+<button id="unlock">Open preview</button>
+<p role="status">Use the key shared separately. Refreshing this page locks the preview.</p>
+<noscript>Enable JavaScript to open this preview.</noscript>
+</main>
+<section hidden>
+<nav><button id="home">Briefing</button><button id="lock">Lock</button></nav>
+</section>
+<script src="reader.js"></script>
+</html>
